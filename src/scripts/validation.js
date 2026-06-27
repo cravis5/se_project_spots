@@ -1,11 +1,11 @@
-const settings = {
+export const validationConfig = {
   formSelector: ".modal__form",
   inputSelector: ".modal__input",
   submitButtonSelector: ".modal__submit-btn",
   inactiveButtonClass: "modal__submit-btn_disabled",
   inputErrorClass: "modal__input_type_error",
-  errorClass: "modal__error_visible"
-}
+  errorClass: "modal__error_visible",
+};
 
 const showInputError = (formEl, inputEl, errorMsg, config) => {
   const errorMsgEl = formEl.querySelector(`#${inputEl.id}-error`);
@@ -22,7 +22,7 @@ const hideInputError = (formEl, inputEl, config) => {
 };
 
 const checkInputValidity = (formEl, inputEl, config) => {
-  if(!inputEl.validity.valid) {
+  if (!inputEl.validity.valid) {
     showInputError(formEl, inputEl, inputEl.validationMessage, config);
   } else {
     hideInputError(formEl, inputEl, config);
@@ -35,7 +35,7 @@ const hasInvalidInput = (inputList) => {
   });
 };
 
-const toggleButtonState = (inputList, buttonEl, config) =>{
+const toggleButtonState = (inputList, buttonEl, config) => {
   if (hasInvalidInput(inputList)) {
     disableButton(buttonEl, config);
   } else {
@@ -44,22 +44,19 @@ const toggleButtonState = (inputList, buttonEl, config) =>{
   }
 };
 
-const disableButton = (buttonEl, config) => {
-     buttonEl.disabled = true;
-     buttonEl.classList.add(config.inactiveButtonClass);
+export const disableButton = (buttonEl, config) => {
+  buttonEl.disabled = true;
+  buttonEl.classList.add(config.inactiveButtonClass);
 };
 
-const resetValidation = (formEl, config) => {
+export const resetValidation = (formEl, config) => {
   const inputList = Array.from(formEl.querySelectorAll(config.inputSelector));
   const buttonEl = formEl.querySelector(config.submitButtonSelector);
-  inputList.forEach((input)  => {
-    hideInputError(formEl, input, config)
+  inputList.forEach((input) => {
+    hideInputError(formEl, input, config);
   });
-     disableButton(buttonEl, config);
+  disableButton(buttonEl, config);
 };
-
-
-
 
 const setEventListeners = (formEl, config) => {
   const inputList = Array.from(formEl.querySelectorAll(config.inputSelector));
@@ -75,11 +72,9 @@ const setEventListeners = (formEl, config) => {
   });
 };
 
-const enableValidation =(config) => {
+export const enableValidation = (config) => {
   const formList = document.querySelectorAll(config.formSelector);
   formList.forEach((formEl) => {
     setEventListeners(formEl, config);
   });
 };
-
-enableValidation(settings);
